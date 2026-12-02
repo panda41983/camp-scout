@@ -511,6 +511,10 @@ body::after{
 .footer ul button{background:none; border:0; padding:0; color:var(--cream-dim); font-size:.95rem}
 .footer ul button:hover{color:var(--gold)}
 .footer p{color:var(--cream-dim); font-size:.92rem}
+.insta-link{display:inline-flex; align-items:center; gap:10px; color:var(--gold); text-decoration:none; font-weight:600; letter-spacing:.04em}
+.insta-link svg{width:22px; height:22px; flex:none}
+.insta-link:hover, .insta-link:focus-visible{color:var(--cream)}
+.section-head .insta-link{margin-top:6px}
 .signup{display:flex; gap:8px; margin-top:10px}
 .signup input{flex:1; min-width:0; background:rgba(255,240,204,.06); border:1px solid rgba(255,240,204,.2); border-radius:999px; padding:.8em 1.1em; color:var(--cream); font:inherit; font-size:.9rem}
 .signup input::placeholder{color:rgba(255,240,204,.45)}
@@ -642,6 +646,7 @@ body::after{
   <symbol id="i-tea" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h28v6a14 14 0 0 1-28 0z"/><path d="M36 22h3a4 4 0 0 1 0 8h-4"/><path d="M6 42h32"/><path d="M16 14c0-3 3-3 3-6M23 14c0-3 3-3 3-6"/></g></symbol>
   <symbol id="i-spirit" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20l-2 14a8 8 0 0 1-16 0z"/><path d="M24 28v12M16 42h16"/><path d="M16 14h16"/><circle cx="34" cy="8" r="1.5" fill="currentColor"/><circle cx="38" cy="14" r="1" fill="currentColor"/></g></symbol>
   <symbol id="i-chop" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 26 26 4M10 28 28 9"/><path d="M4 20c4 6 12 8 20 6"/></g></symbol>
+  <symbol id="i-insta" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></g></symbol>
   <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></g></symbol>
 </svg>
 
@@ -839,6 +844,7 @@ body::after{
         <p class="kicker">After Dark</p>
         <h2 class="h-display">The night is <em>just getting started</em></h2>
         <p class="lede">Lantern-lit markets, karaoke encores, city streets and cozy nights in. Lucky Glow shows up wherever the good stories happen.</p>
+        <a class="insta-link" href="https://www.instagram.com/drinkluckyglow/" target="_blank" rel="noopener" aria-label="Follow Lucky Glow on Instagram (opens in a new tab)"><svg aria-hidden="true"><use href="#i-insta"/></svg>Follow along @drinkluckyglow</a>
       </div>
       <div class="gallery" id="gallery"></div>
     </div>
@@ -968,6 +974,7 @@ body::after{
         <span class="brand-word">Lucky Glow</span>
         <p class="kicker" style="margin:8px 0 14px">Fruit Tea After Dark</p>
         <p style="max-width:32ch">An Asian night-market inspired vodka fruit tea. Real fruit, brewed tea, a little bit of luck.</p>
+        <a class="insta-link" href="https://www.instagram.com/drinkluckyglow/" target="_blank" rel="noopener" aria-label="Lucky Glow on Instagram (opens in a new tab)"><svg aria-hidden="true"><use href="#i-insta"/></svg>@drinkluckyglow</a>
       </div>
       <div>
         <h5>Explore</h5>
