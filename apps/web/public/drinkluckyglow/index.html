@@ -1,0 +1,1381 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Lucky Glow — Fruit Tea After Dark</title>
+<meta name="description" content="Lucky Glow is an Asian night-market inspired vodka fruit tea. Real fruit juice, brewed tea and vodka. 5% ALC/VOL. Fruit Tea After Dark.">
+<meta name="theme-color" content="#101B38">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Outfit:wght@300;400;500;600;700&family=Shippori+Mincho+B1:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS ============ */
+:root{
+  --navy:#101B38; --navy-2:#0A1128; --plum:#321344; --gold:#F5C76A; --gold-2:#E9A94A;
+  --red:#D83950; --magenta:#C52F83; --jade:#006D60; --cream:#FFF0CC;
+  --cream-dim:rgba(255,240,204,.72); --line:rgba(245,199,106,.28);
+  --f-logo:'Kaushan Script', cursive;
+  --f-head:'Shippori Mincho B1', 'Times New Roman', serif;
+  --f-body:'Outfit', system-ui, -apple-system, sans-serif;
+  --radius:18px; --header-h:72px;
+  --ease:cubic-bezier(.22,.8,.24,1);
+  color-scheme: dark;
+}
+@property --fa{syntax:'<color>';inherits:true;initial-value:#2A0E4A}
+@property --fb{syntax:'<color>';inherits:true;initial-value:#7B3FC4}
+@property --fc{syntax:'<color>';inherits:true;initial-value:#F5C76A}
+@property --fd{syntax:'<color>';inherits:true;initial-value:#120726}
+@property --fx{syntax:'<color>';inherits:true;initial-value:#F08A2E}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--navy); color:var(--cream);
+  font-family:var(--f-body); font-size:17px; line-height:1.6;
+  -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+img{max-width:100%; height:auto; display:block}
+button{font:inherit; color:inherit; cursor:pointer}
+a{color:var(--gold)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{width:min(1200px, 100% - 32px); margin-inline:auto}
+.sprite{position:absolute;width:0;height:0;overflow:hidden}
+
+/* subtle paper grain over everything */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:200; opacity:.035;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ============ TYPE ============ */
+.kicker{font-family:var(--f-body); font-weight:600; letter-spacing:.32em; text-transform:uppercase; font-size:.78rem; color:var(--gold)}
+.h-display{font-family:var(--f-head); font-weight:800; line-height:1.08; letter-spacing:-.01em; margin:.2em 0 .35em; font-size:clamp(2.1rem, 4.6vw, 3.6rem); color:var(--cream)}
+.h-display em{font-style:normal; color:var(--gold)}
+.lede{font-size:1.12rem; color:var(--cream-dim); max-width:58ch}
+.gold-text{
+  background:linear-gradient(100deg,#B8812E 0%,#F5C76A 22%,#FFF1C2 38%,#F5C76A 52%,#C98E36 70%,#FFE39A 88%,#D59B42 100%);
+  background-size:220% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+  background-position:30% 0;
+}
+@keyframes shimmer{to{background-position:-220% 0}}
+
+/* ============ BUTTONS ============ */
+.btn{
+  --b:var(--red);
+  display:inline-flex; align-items:center; gap:.6em; border:0; border-radius:999px;
+  padding:.95em 1.6em; font-weight:600; letter-spacing:.06em; text-transform:uppercase; font-size:.86rem;
+  background:var(--b); color:#fff; text-decoration:none; position:relative; isolation:isolate;
+  box-shadow:0 0 0 1px rgba(255,255,255,.12) inset, 0 10px 30px -8px color-mix(in srgb, var(--b) 80%, transparent);
+  transition:transform .25s var(--ease), box-shadow .25s var(--ease), filter .25s;
+}
+.btn:hover{transform:translateY(-2px); filter:brightness(1.08); box-shadow:0 0 0 1px rgba(255,255,255,.18) inset, 0 16px 40px -8px color-mix(in srgb, var(--b) 90%, transparent)}
+.btn:active{transform:translateY(0)}
+.btn-gold{--b:var(--gold); color:#2a1606}
+.btn-ghost{background:transparent; color:var(--gold); box-shadow:0 0 0 1.5px var(--gold) inset}
+.btn-ghost:hover{background:rgba(245,199,106,.1)}
+.btn .price-pill{background:rgba(0,0,0,.22); padding:.15em .6em; border-radius:999px; letter-spacing:.02em}
+:focus-visible{outline:2px solid var(--gold); outline-offset:3px; border-radius:6px}
+
+/* ============ HEADER & TABS ============ */
+.site-header{
+  position:sticky; top:0; z-index:60; height:var(--header-h);
+  background:linear-gradient(180deg, rgba(10,17,40,.92), rgba(10,17,40,.78));
+  backdrop-filter:blur(14px) saturate(1.3); -webkit-backdrop-filter:blur(14px) saturate(1.3);
+  border-bottom:1px solid var(--line);
+}
+.site-header .wrap{height:100%; display:flex; align-items:center; gap:24px}
+.brand{display:flex; align-items:center; gap:10px; background:none; border:0; padding:0}
+.brand-word{font-family:var(--f-logo); font-size:1.85rem; line-height:1; color:var(--gold); text-shadow:0 0 18px rgba(245,199,106,.45)}
+.seal{
+  display:inline-grid; place-items:center; width:26px; height:34px; border-radius:4px; background:var(--red);
+  color:#FFE3A6; font-size:.7rem; line-height:1.05; font-weight:700; writing-mode:vertical-rl; letter-spacing:.05em;
+  box-shadow:0 0 0 1.5px #FFD27A inset, 0 0 14px rgba(216,57,80,.6);
+}
+.tabs{display:flex; gap:4px; margin-left:auto; margin-right:auto}
+.tab{
+  position:relative; background:none; border:0; padding:.6em 1em; border-radius:999px;
+  font-size:.82rem; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:var(--cream-dim);
+  transition:color .3s, background .3s;
+}
+.tab:hover{color:var(--cream); background:rgba(245,199,106,.07)}
+.tab[aria-selected="true"]{color:var(--gold)}
+.tab[aria-selected="true"]::after{
+  content:""; position:absolute; left:50%; bottom:2px; width:6px; height:6px; border-radius:50%;
+  transform:translateX(-50%); background:var(--gold); box-shadow:0 0 10px 2px rgba(245,199,106,.8);
+}
+.cart-btn{
+  position:relative; display:flex; align-items:center; gap:.5em; border:1px solid var(--line); background:rgba(245,199,106,.06);
+  border-radius:999px; padding:.55em 1em; font-weight:600; font-size:.85rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gold);
+  transition:background .25s, transform .25s var(--ease);
+}
+.cart-btn:hover{background:rgba(245,199,106,.14)}
+.cart-btn svg{width:20px; height:20px}
+.cart-count{
+  min-width:22px; height:22px; border-radius:999px; background:var(--red); color:#fff; font-size:.75rem; display:grid; place-items:center; padding:0 6px;
+  box-shadow:0 0 12px rgba(216,57,80,.8); letter-spacing:0;
+}
+.cart-count[data-zero="true"]{background:rgba(255,240,204,.16); box-shadow:none; color:var(--cream-dim)}
+.cart-btn.bump{animation:bump .5s var(--ease)}
+@keyframes bump{30%{transform:scale(1.14)}60%{transform:scale(.96)}}
+
+/* ============ PANELS ============ */
+.panel{display:none}
+.panel.active{display:block; animation:panelIn .7s var(--ease) both}
+@keyframes panelIn{from{opacity:0; transform:translateY(14px)}to{opacity:1; transform:none}}
+.section{padding:clamp(64px, 9vw, 120px) 0; position:relative}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative; overflow:hidden; min-height:calc(100svh - var(--header-h));
+  background:
+    radial-gradient(ellipse 60% 50% at 78% 30%, rgba(197,47,131,.35), transparent 70%),
+    radial-gradient(ellipse 70% 60% at 15% 90%, rgba(216,57,80,.22), transparent 70%),
+    linear-gradient(180deg, #0A1128 0%, #1a1540 35%, var(--plum) 70%, #24103a 100%);
+  display:flex; align-items:center;
+}
+.stars, #fireworks{position:absolute; inset:0; pointer-events:none}
+.star{position:absolute; width:2px; height:2px; border-radius:50%; background:#FFF6DA; box-shadow:0 0 6px 1px rgba(255,240,204,.6); opacity:.2; animation:twinkle var(--d,4s) ease-in-out infinite; animation-delay:var(--dl,0s)}
+@keyframes twinkle{50%{opacity:1}}
+.moon{
+  position:absolute; right:6%; top:9%; width:clamp(120px, 16vw, 230px); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 38% 35%, #FFF4CF 0%, #F9D98B 40%, #EDB45A 75%, #C98935 100%);
+  box-shadow:0 0 80px 20px rgba(245,199,106,.25), 0 0 200px 60px rgba(245,199,106,.12);
+  opacity:.9;
+}
+.moon::after{ /* soft crater texture */
+  content:""; position:absolute; inset:0; border-radius:50%;
+  background:radial-gradient(circle at 62% 60%, rgba(176,110,40,.25) 0 9%, transparent 10%),
+             radial-gradient(circle at 30% 66%, rgba(176,110,40,.18) 0 6%, transparent 7%),
+             radial-gradient(circle at 55% 28%, rgba(176,110,40,.15) 0 5%, transparent 6%);
+}
+.lantern-line{position:absolute; left:-2%; right:-2%; top:0; height:90px; pointer-events:none; z-index:3}
+.lanterns{position:absolute; inset:0 0 auto 0; height:0; z-index:4; pointer-events:none}
+.lantern{
+  position:absolute; top:0; width:var(--w,64px); transform-origin:50% 0;
+  animation:sway var(--s,5s) ease-in-out infinite alternate; animation-delay:var(--dl,0s);
+  will-change:transform;
+}
+.lantern::before{content:""; display:block; width:1.5px; height:var(--drop,40px); margin:0 auto; background:linear-gradient(var(--gold), rgba(245,199,106,.6))}
+.lantern svg{width:100%; height:auto; display:block; margin-top:-2px; filter:drop-shadow(0 0 16px rgba(255,110,70,.65)) drop-shadow(0 0 40px rgba(216,57,80,.35))}
+.lantern.gold svg{filter:drop-shadow(0 0 16px rgba(255,200,100,.7)) drop-shadow(0 0 40px rgba(245,199,106,.35))}
+@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+
+.cloud{position:absolute; pointer-events:none; color:var(--gold); opacity:.55}
+.cloud svg{width:100%; height:auto; display:block}
+
+.hero-inner{position:relative; z-index:5; display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(24px, 5vw, 72px); align-items:center; padding:clamp(120px, 14vh, 170px) 0 clamp(90px, 10vh, 130px)}
+.logo-xl{
+  font-family:var(--f-logo); font-weight:400; line-height:.9; margin:0; font-size:clamp(4.2rem, 10.5vw, 8.6rem);
+  filter:drop-shadow(0 0 24px rgba(245,199,106,.35)) drop-shadow(0 4px 0 rgba(90,40,10,.6)); transform:rotate(-4deg); transform-origin:left center;
+}
+.logo-xl span{display:block}
+.logo-xl span + span{margin-left:.55em; margin-top:-.08em}
+.tagline{
+  display:flex; align-items:center; gap:14px; margin:26px 0 22px;
+  font-weight:500; letter-spacing:.5em; text-transform:uppercase; font-size:clamp(.8rem, 1.4vw, .98rem); color:var(--cream);
+}
+.tagline::before,.tagline::after{content:""; height:1px; width:44px; background:linear-gradient(90deg, transparent, var(--gold))}
+.tagline::after{transform:scaleX(-1)}
+.hero-copy .lede{margin:0 0 30px}
+.hero-ctas{display:flex; flex-wrap:wrap; gap:14px}
+.hero-meta{display:flex; gap:22px; margin-top:34px; flex-wrap:wrap; font-size:.8rem; letter-spacing:.22em; text-transform:uppercase; color:var(--cream-dim)}
+.hero-meta b{color:var(--gold); font-weight:600}
+
+.arch{
+  position:relative; border-radius:999px 999px 26px 26px; padding:10px;
+  background:linear-gradient(160deg, #FFE7A8, #C98E36 40%, #8A5A1C 60%, #F5C76A);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.8), 0 0 80px -10px rgba(197,47,131,.55);
+  max-width:520px; margin-left:auto; width:100%;
+  animation:float 7s ease-in-out infinite;
+}
+.arch img{border-radius:999px 999px 18px 18px; aspect-ratio:4/5; object-fit:cover; object-position:50% 60%; width:100%}
+.arch::before{ /* inner line */
+  content:""; position:absolute; inset:18px; border-radius:999px 999px 12px 12px; border:1px solid rgba(255,240,204,.45); pointer-events:none; z-index:2;
+}
+@keyframes float{50%{transform:translateY(-10px)}}
+.neon-sign{
+  position:absolute; z-index:6; left:-28px; bottom:56px; writing-mode:vertical-rl; font-family:var(--f-head); font-weight:800; font-size:1.7rem; letter-spacing:.2em;
+  color:#FFE3EC; padding:14px 8px; border-radius:10px; border:2px solid #ff5a8a;
+  text-shadow:0 0 6px #ff5a8a, 0 0 16px #ff2d6f, 0 0 30px #C52F83;
+  box-shadow:0 0 12px #ff3d7a, inset 0 0 12px #ff3d7a; background:rgba(40,6,30,.6);
+  animation:neon 6s infinite;
+}
+@keyframes neon{0%,18%,22%,62%,64%,100%{opacity:1}20%,63%{opacity:.55}}
+.hero-waves{position:absolute; left:0; right:0; bottom:-1px; z-index:5; line-height:0}
+.hero-waves svg{width:100%; height:clamp(70px, 9vw, 140px)}
+
+/* ============ MARQUEE ============ */
+.marquee{background:var(--red); color:#FFE9B8; overflow:hidden; border-block:1px solid rgba(255,220,150,.5); position:relative; z-index:2}
+.marquee-track{display:flex; gap:0; width:max-content; animation:marquee 38s linear infinite}
+.marquee span{white-space:nowrap; padding:14px 26px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; font-size:.82rem}
+.marquee i{font-style:normal; color:var(--gold); padding:14px 0}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* ============ SEIGAIHA / DIVIDERS ============ */
+.seigaiha{background-color:var(--navy); background-image:var(--seigaiha-navy); background-size:56px 28px}
+.section-head{text-align:center; max-width:760px; margin:0 auto 54px}
+.section-head .lede{margin-inline:auto}
+.ornament{display:flex; justify-content:center; margin:0 auto 14px; color:var(--gold); width:120px}
+.ornament svg{width:100%; height:auto}
+
+/* ============ FLAVOR CARDS (HOME) ============ */
+.flavor-cards{display:grid; grid-template-columns:repeat(4, 1fr); gap:20px}
+.fcard{
+  --c1:#2A0E4A; --c2:#7B3FC4; --cx:#F08A2E;
+  position:relative; border:0; padding:0; text-align:left; border-radius:22px; overflow:hidden; isolation:isolate;
+  background:radial-gradient(circle at 50% 25%, color-mix(in srgb, var(--c2) 75%, transparent), transparent 70%), linear-gradient(170deg, var(--c1), #0b0a1e);
+  box-shadow:0 0 0 1px rgba(245,199,106,.25) inset, 0 20px 50px -20px rgba(0,0,0,.8);
+  transition:transform .45s var(--ease), box-shadow .45s var(--ease);
+}
+.fcard:hover{transform:translateY(-8px); box-shadow:0 0 0 1px rgba(245,199,106,.55) inset, 0 30px 70px -20px color-mix(in srgb, var(--c2) 70%, transparent)}
+.fcard .glyph{position:absolute; right:-6px; top:-14px; font-family:var(--f-head); font-weight:800; font-size:7rem; line-height:1; color:var(--gold); opacity:.12; z-index:-1}
+.fcard .can-wrap{padding:30px 30px 0; display:flex; justify-content:center}
+.fcard img{height:300px; width:auto; transition:transform .6s var(--ease); filter:drop-shadow(0 22px 20px rgba(0,0,0,.55))}
+.fcard:hover img{transform:translateY(-6px) rotate(-2deg) scale(1.03)}
+.fcard .meta{padding:16px 22px 24px}
+.fcard .animal{font-size:.72rem; letter-spacing:.3em; text-transform:uppercase; color:var(--cx); font-weight:600}
+.fcard h3{font-family:var(--f-head); margin:.2em 0 .2em; font-size:1.35rem; line-height:1.15}
+.fcard .go{font-size:.8rem; color:var(--gold); letter-spacing:.14em; text-transform:uppercase; display:inline-flex; gap:.4em; align-items:center}
+.fcard .go::after{content:"→"; transition:transform .3s}
+.fcard:hover .go::after{transform:translateX(4px)}
+
+/* ============ FEATURE SPLIT ============ */
+.split{display:grid; grid-template-columns:1fr 1fr; gap:clamp(30px, 6vw, 90px); align-items:center}
+.framed{
+  position:relative; border-radius:24px; overflow:hidden;
+  box-shadow:0 0 0 1px rgba(245,199,106,.45), 0 0 0 8px rgba(16,27,56,1), 0 0 0 9px rgba(245,199,106,.35), 0 40px 80px -30px rgba(0,0,0,.9);
+}
+.framed img{width:100%; height:100%; object-fit:cover}
+.corner{position:absolute; width:46px; height:46px; color:var(--gold); z-index:2; pointer-events:none}
+.corner.tl{top:10px; left:10px}.corner.tr{top:10px; right:10px; transform:scaleX(-1)}
+.corner.bl{bottom:10px; left:10px; transform:scaleY(-1)}.corner.br{bottom:10px; right:10px; transform:scale(-1)}
+.price-big{font-family:var(--f-head); font-weight:800; font-size:clamp(2.6rem, 5vw, 3.6rem); color:var(--gold); line-height:1; text-shadow:0 0 30px rgba(245,199,106,.35)}
+.price-big small{font-family:var(--f-body); font-size:.95rem; font-weight:400; color:var(--cream-dim); margin-left:.5em; letter-spacing:.04em}
+.ticks{list-style:none; padding:0; margin:24px 0 30px; display:grid; gap:10px}
+.ticks li{display:flex; gap:12px; align-items:flex-start; color:var(--cream-dim)}
+.ticks li::before{content:"✦"; color:var(--gold); flex:none; text-shadow:0 0 10px rgba(245,199,106,.8)}
+
+/* ============ TRIO ============ */
+.trio{display:grid; grid-template-columns:repeat(3, 1fr); gap:24px}
+.trio-item{
+  text-align:center; padding:38px 28px 34px; border-radius:22px; position:relative;
+  background:linear-gradient(180deg, rgba(50,19,68,.75), rgba(16,27,56,.75)); border:1px solid var(--line);
+  backdrop-filter:blur(4px);
+}
+.trio-item .icon{width:84px; height:84px; margin:0 auto 18px; border-radius:50%; display:grid; place-items:center;
+  background:radial-gradient(circle, rgba(245,199,106,.22), transparent 70%); border:1px solid var(--line)}
+.trio-item .icon svg{width:44px; height:44px; color:var(--gold)}
+.trio-item h3{font-family:var(--f-head); font-size:1.4rem; margin:.1em 0 .4em; color:var(--cream)}
+.trio-item p{margin:0; color:var(--cream-dim); font-size:.98rem}
+.plus{display:none}
+
+/* ============ PHOTO BANNER ============ */
+.banner{position:relative; min-height:520px; display:flex; align-items:flex-end; overflow:hidden; border-radius:28px; isolation:isolate}
+.banner img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:-2; transform:scale(1.02); transition:transform 1.4s var(--ease)}
+.banner:hover img{transform:scale(1.06)}
+.banner::before{content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(0deg, rgba(10,17,40,.95) 0%, rgba(50,19,68,.55) 45%, transparent 75%)}
+.banner .content{padding:clamp(28px, 5vw, 60px); max-width:680px}
+.banner blockquote{margin:0; font-family:var(--f-head); font-weight:700; font-size:clamp(1.7rem, 3.4vw, 2.6rem); line-height:1.2}
+
+/* ============ FLAVORS PANEL ============ */
+#panel-flavors{
+  --fa:#2A0E4A; --fb:#7B3FC4; --fc:#F5C76A; --fd:#120726; --fx:#F08A2E;
+  transition:--fa 1s var(--ease), --fb 1s var(--ease), --fc 1s var(--ease), --fd 1s var(--ease), --fx 1s var(--ease);
+  background:
+    radial-gradient(ellipse 55% 60% at 70% 45%, color-mix(in srgb, var(--fb) 70%, transparent), transparent 70%),
+    radial-gradient(ellipse 40% 40% at 10% 100%, color-mix(in srgb, var(--fx) 30%, transparent), transparent 70%),
+    linear-gradient(170deg, var(--fa) 0%, var(--fd) 100%);
+  position:relative; overflow:hidden;
+}
+.flavor-stage{position:relative; min-height:calc(100svh - var(--header-h)); padding:48px 0 80px}
+.flavor-picker{display:flex; justify-content:center; gap:clamp(8px, 2vw, 22px); flex-wrap:wrap; margin-bottom:30px}
+.fpick{
+  display:flex; align-items:center; gap:10px; padding:6px 18px 6px 6px; border-radius:999px; border:1px solid rgba(255,240,204,.2);
+  background:rgba(0,0,0,.25); transition:all .4s var(--ease); font-weight:600; font-size:.85rem; letter-spacing:.12em; text-transform:uppercase; color:var(--cream-dim)
+}
+.fpick img{width:38px; height:38px; border-radius:50%; object-fit:cover; object-position:50% 48%; border:1.5px solid rgba(245,199,106,.5)}
+.fpick:hover{color:var(--cream); border-color:rgba(245,199,106,.5)}
+.fpick[aria-selected="true"]{background:var(--fc); color:#1a0e04; border-color:var(--fc); box-shadow:0 0 30px -4px color-mix(in srgb, var(--fc) 80%, transparent)}
+.flavor-body{display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(30px, 5vw, 80px); align-items:center; position:relative}
+.flavor-art{position:relative; display:grid; place-items:center; min-height:560px}
+.flavor-art .halo{
+  position:absolute; width:min(460px, 90%); aspect-ratio:1; border-radius:50%;
+  background:radial-gradient(circle at 40% 38%, color-mix(in srgb, var(--fc) 90%, white), var(--fc) 45%, color-mix(in srgb, var(--fx) 70%, transparent) 75%, transparent 76%);
+  opacity:.85; filter:blur(.5px); box-shadow:0 0 120px 30px color-mix(in srgb, var(--fc) 35%, transparent);
+}
+.flavor-art .ring{position:absolute; width:min(540px, 104%); aspect-ratio:1; border-radius:50%; border:1px dashed color-mix(in srgb, var(--fc) 50%, transparent); animation:spin 80s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flavor-art .glyph-big{position:absolute; font-family:var(--f-head); font-weight:800; font-size:clamp(10rem, 22vw, 18rem); color:var(--fd); opacity:.35; line-height:1; z-index:0}
+.flavor-can{
+  position:relative; z-index:2; height:min(540px, 72vh); width:auto;
+  filter:drop-shadow(0 36px 34px rgba(0,0,0,.6)) drop-shadow(0 0 40px color-mix(in srgb, var(--fc) 30%, transparent));
+  animation:canFloat 6s ease-in-out infinite;
+}
+@keyframes canFloat{50%{transform:translateY(-14px) rotate(1.2deg)}}
+.flavor-can.swap{animation:canSwap .8s var(--ease), canFloat 6s ease-in-out .8s infinite}
+@keyframes canSwap{from{opacity:0; transform:translateY(30px) scale(.94) rotate(-4deg)}to{opacity:1; transform:none}}
+.flavor-art .cloud{color:var(--fc); opacity:.7}
+.flavor-info .animal-tag{display:inline-flex; align-items:center; gap:12px; font-weight:600; letter-spacing:.3em; text-transform:uppercase; font-size:.8rem; color:var(--fc)}
+.flavor-info .animal-tag b{font-family:var(--f-head); font-size:1.4rem; letter-spacing:0; color:var(--fc)}
+.flavor-info h2{font-family:var(--f-head); font-weight:800; font-size:clamp(2.4rem, 5vw, 4.2rem); line-height:1.02; margin:.18em 0 .3em}
+.flavor-info .desc{font-size:1.12rem; color:var(--cream-dim); max-width:52ch}
+.notes{display:flex; flex-wrap:wrap; gap:10px; margin:24px 0}
+.note{padding:.45em 1em; border-radius:999px; font-size:.85rem; border:1px solid color-mix(in srgb, var(--fc) 55%, transparent); color:var(--cream); background:color-mix(in srgb, var(--fc) 10%, transparent)}
+.specs{display:grid; grid-template-columns:repeat(3, auto); justify-content:start; gap:0; margin:10px 0 30px; border:1px solid rgba(255,240,204,.18); border-radius:16px; overflow:hidden; width:fit-content}
+.spec{padding:14px 22px; border-right:1px solid rgba(255,240,204,.18)}
+.spec:last-child{border-right:0}
+.spec small{display:block; font-size:.68rem; letter-spacing:.24em; text-transform:uppercase; color:var(--cream-dim)}
+.spec strong{font-family:var(--f-head); font-size:1.15rem; color:var(--fc)}
+.pairing{display:flex; gap:14px; align-items:flex-start; margin:0 0 30px; color:var(--cream-dim); font-size:.98rem; max-width:52ch}
+.pairing svg{flex:none; width:28px; height:28px; color:var(--fc); margin-top:2px}
+.flavor-actions{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
+.flavor-actions .btn{--b:var(--fc); color:#1a0e04}
+.flavor-nav{display:flex; gap:10px; margin-left:auto}
+.round-btn{width:48px; height:48px; border-radius:50%; border:1px solid rgba(255,240,204,.3); background:rgba(0,0,0,.25); display:grid; place-items:center; transition:all .3s}
+.round-btn:hover{border-color:var(--fc); color:var(--fc)}
+.flavor-info > *{animation:infoIn .8s var(--ease) both}
+.flavor-info.swap > *:nth-child(2){animation-delay:.05s}.flavor-info.swap > *:nth-child(3){animation-delay:.1s}
+.flavor-info.swap > *:nth-child(4){animation-delay:.15s}.flavor-info.swap > *:nth-child(5){animation-delay:.2s}
+.flavor-info.swap > *:nth-child(6){animation-delay:.25s}.flavor-info.swap > *:nth-child(7){animation-delay:.3s}
+@keyframes infoIn{from{opacity:0; transform:translateX(20px)}to{opacity:1; transform:none}}
+
+/* ============ GALLERY ============ */
+#panel-gallery{background:linear-gradient(180deg, #0A1128, var(--plum) 60%, #1c0d2c)}
+.gallery{columns:3 320px; column-gap:20px}
+.g-item{break-inside:avoid; margin:0 0 20px; position:relative; border-radius:20px; overflow:hidden; cursor:zoom-in; border:0; padding:0; display:block; width:100%; background:#000;
+  box-shadow:0 0 0 1px rgba(245,199,106,.25), 0 24px 50px -20px rgba(0,0,0,.9)}
+.g-item img{width:100%; transition:transform 1s var(--ease), filter .6s}
+.g-item:hover img{transform:scale(1.05); filter:saturate(1.15)}
+.g-item figcaption{position:absolute; inset:auto 0 0 0; padding:60px 20px 18px; text-align:left;
+  background:linear-gradient(0deg, rgba(10,17,40,.92), transparent)}
+.g-item figcaption b{display:block; font-family:var(--f-head); font-size:1.2rem}
+.g-item figcaption span{font-size:.75rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold)}
+.lightbox{position:fixed; inset:0; z-index:120; background:rgba(5,8,20,.92); display:none; place-items:center; padding:24px; backdrop-filter:blur(6px)}
+.lightbox.open{display:grid; animation:panelIn .4s var(--ease)}
+.lightbox img{max-height:84vh; width:auto; border-radius:16px; box-shadow:0 0 0 1px var(--line), 0 0 80px rgba(197,47,131,.4)}
+.lightbox p{text-align:center; font-family:var(--f-head); font-size:1.2rem; margin:14px 0 0}
+.lightbox .close{position:absolute; top:18px; right:18px}
+
+/* ============ STORY ============ */
+#panel-story{background:var(--navy)}
+.story-hero{position:relative; padding:clamp(70px,9vw,120px) 0 40px; overflow:hidden;
+  background:radial-gradient(ellipse 60% 70% at 85% 30%, rgba(0,109,96,.35), transparent 70%), radial-gradient(ellipse 50% 60% at 5% 60%, rgba(197,47,131,.25), transparent 70%)}
+.story-grid{display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(30px, 6vw, 90px); align-items:center}
+.drop-cap::first-letter{font-family:var(--f-head); float:left; font-size:4.2em; line-height:.85; padding:.08em .12em 0 0; color:var(--gold)}
+.story-text p{color:var(--cream-dim); margin:0 0 1.1em}
+.story-text p strong{color:var(--cream); font-weight:600}
+.seal-card{
+  display:flex; gap:20px; align-items:center; padding:22px 24px; border-radius:18px; margin-top:28px;
+  background:linear-gradient(135deg, rgba(216,57,80,.18), rgba(50,19,68,.4)); border:1px solid rgba(216,57,80,.45)
+}
+.seal-card .seal{width:56px; height:76px; font-size:1.45rem; flex:none}
+.seal-card p{margin:0; font-size:.96rem; color:var(--cream-dim)}
+.seal-card b{color:var(--cream); font-family:var(--f-head)}
+.story-photo{position:relative}
+.story-photo .framed{aspect-ratio:4/5}
+.story-photo .badge{
+  position:absolute; left:-26px; bottom:34px; z-index:3; width:130px; aspect-ratio:1; border-radius:50%; display:grid; place-items:center; text-align:center;
+  background:radial-gradient(circle, #2a1240, #120726); border:1.5px solid var(--gold); box-shadow:0 0 0 6px rgba(16,27,56,.9), 0 0 40px rgba(245,199,106,.35);
+  font-size:.66rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); line-height:1.4; animation:spin 40s linear infinite reverse
+}
+.story-photo .badge b{display:block; font-family:var(--f-logo); font-size:1.6rem; letter-spacing:0; text-transform:none; line-height:1}
+.process{display:grid; grid-template-columns:repeat(3, 1fr); gap:0; counter-reset:step; position:relative}
+.process::before{content:""; position:absolute; top:44px; left:16%; right:16%; height:1px; background:linear-gradient(90deg, transparent, var(--gold), transparent); opacity:.6}
+.step{text-align:center; padding:0 22px; position:relative}
+.step .num{width:88px; height:88px; margin:0 auto 22px; border-radius:50%; display:grid; place-items:center; position:relative; z-index:1;
+  background:var(--navy); border:1px solid var(--gold); color:var(--gold); box-shadow:0 0 30px rgba(245,199,106,.25)}
+.step .num svg{width:40px; height:40px}
+.step h3{font-family:var(--f-head); font-size:1.35rem; margin:0 0 .3em}
+.step p{color:var(--cream-dim); margin:0; font-size:.98rem}
+.values{display:grid; grid-template-columns:repeat(4, 1fr); gap:18px}
+.value{padding:28px 24px; border-radius:20px; border:1px solid var(--line); background:rgba(255,240,204,.03); transition:background .4s, transform .4s var(--ease)}
+.value:hover{background:rgba(245,199,106,.07); transform:translateY(-4px)}
+.value .v-glyph{font-family:var(--f-head); font-size:2rem; color:var(--gold); line-height:1; margin-bottom:12px}
+.value h4{font-family:var(--f-head); font-size:1.15rem; margin:0 0 .35em}
+.value p{margin:0; font-size:.94rem; color:var(--cream-dim)}
+
+/* ============ SHOP ============ */
+#panel-shop{background:radial-gradient(ellipse 50% 60% at 20% 30%, rgba(197,47,131,.22), transparent 70%), linear-gradient(180deg, var(--navy), #170d33)}
+.shop-grid{display:grid; grid-template-columns:1.05fr .95fr; gap:clamp(30px, 6vw, 80px); align-items:start}
+.shop-gallery .main{aspect-ratio:1; border-radius:24px; overflow:hidden; background:#efe2d6; position:relative}
+.shop-gallery .main img{width:100%; height:100%; object-fit:cover; transition:opacity .4s}
+.thumbs{display:grid; grid-template-columns:repeat(6, 1fr); gap:10px; margin-top:14px}
+.thumb{border:0; padding:0; border-radius:12px; overflow:hidden; aspect-ratio:1; background:#000; box-shadow:0 0 0 1px rgba(255,240,204,.18); opacity:.65; transition:all .3s}
+.thumb img{width:100%; height:100%; object-fit:cover}
+.thumb img[src*="can-"]{object-fit:contain; padding:6px}
+.thumb:has(img[src*="can-"]){background:radial-gradient(circle at 50% 40%, #3a1d5c, #120a2a)}
+.shop-gallery .main:has(img[src*="can-"]){background:radial-gradient(circle at 50% 42%, #4a2470 0%, #1d0f3a 55%, #0d0a22 100%)}
+#shopMain[src*="can-"]{object-fit:contain; padding:7% 0; filter:drop-shadow(0 30px 30px rgba(0,0,0,.6))}
+.thumb:hover{opacity:1}
+.thumb[aria-current="true"]{opacity:1; box-shadow:0 0 0 2px var(--gold), 0 0 20px rgba(245,199,106,.4)}
+.shop-info h1{font-family:var(--f-head); font-size:clamp(2rem, 4vw, 3rem); line-height:1.08; margin:.25em 0 .3em}
+.shop-info .sub{color:var(--cream-dim); margin:0 0 20px}
+.opt-label{display:block; font-size:.74rem; letter-spacing:.26em; text-transform:uppercase; color:var(--cream-dim); margin:26px 0 12px}
+.opt-label b{color:var(--cream); letter-spacing:.08em; text-transform:none; font-size:.92rem; margin-left:6px; font-weight:600}
+.options{display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:10px}
+.opt{
+  --oc:var(--gold);
+  display:flex; align-items:center; gap:10px; padding:10px 12px; border-radius:14px; text-align:left; border:1px solid rgba(255,240,204,.18); background:rgba(255,240,204,.03);
+  font-size:.86rem; font-weight:500; line-height:1.25; transition:all .3s
+}
+.opt .dot{width:16px; height:16px; border-radius:50%; flex:none; background:var(--oc); box-shadow:0 0 10px var(--oc)}
+.opt:hover{border-color:rgba(245,199,106,.5)}
+.opt[aria-checked="true"]{border-color:var(--oc); background:color-mix(in srgb, var(--oc) 14%, transparent); box-shadow:0 0 0 1px var(--oc) inset}
+.buy-row{display:flex; gap:14px; align-items:stretch; margin-top:28px; flex-wrap:wrap}
+.qty{display:flex; align-items:center; border:1px solid rgba(255,240,204,.25); border-radius:999px; overflow:hidden}
+.qty button{width:46px; height:100%; min-height:48px; background:none; border:0; font-size:1.2rem; color:var(--gold)}
+.qty button:hover{background:rgba(245,199,106,.1)}
+.qty output{min-width:34px; text-align:center; font-weight:600}
+.buy-row .btn{flex:1; justify-content:center; min-width:220px}
+.demo-note{display:flex; gap:10px; align-items:flex-start; margin-top:18px; padding:12px 16px; border-radius:12px; background:rgba(0,109,96,.18); border:1px solid rgba(0,160,140,.35); font-size:.86rem; color:var(--cream-dim)}
+.details{margin-top:30px; border-top:1px solid var(--line)}
+.details details{border-bottom:1px solid var(--line)}
+.details summary{list-style:none; cursor:pointer; padding:18px 4px; display:flex; justify-content:space-between; align-items:center; font-weight:600; letter-spacing:.06em}
+.details summary::-webkit-details-marker{display:none}
+.details summary::after{content:"+"; font-size:1.4rem; color:var(--gold); transition:transform .3s}
+.details details[open] summary::after{transform:rotate(45deg)}
+.details .d-body{padding:0 4px 20px; color:var(--cream-dim); font-size:.96rem}
+.details ul{margin:0; padding-left:1.1em}
+
+/* ============ CART DRAWER ============ */
+.scrim{position:fixed; inset:0; background:rgba(5,8,20,.6); backdrop-filter:blur(3px); z-index:90; opacity:0; pointer-events:none; transition:opacity .4s}
+.scrim.open{opacity:1; pointer-events:auto}
+.drawer{
+  position:fixed; top:0; right:0; bottom:0; z-index:100; width:min(440px, 100%); display:flex; flex-direction:column;
+  background:linear-gradient(180deg, #1a1243, #101B38 40%); border-left:1px solid var(--line);
+  transform:translateX(100%); transition:transform .5s var(--ease); box-shadow:-30px 0 80px rgba(0,0,0,.5)
+}
+.drawer.open{transform:none}
+.drawer-head{display:flex; align-items:center; justify-content:space-between; padding:22px 24px; border-bottom:1px solid var(--line)}
+.drawer-head h2{font-family:var(--f-head); margin:0; font-size:1.5rem}
+.drawer-body{flex:1; overflow:auto; padding:10px 24px}
+.line{display:grid; grid-template-columns:72px 1fr auto; gap:14px; padding:16px 0; border-bottom:1px solid rgba(255,240,204,.1); align-items:center}
+.line img{width:72px; height:88px; object-fit:cover; border-radius:10px; object-position:50% 40%}
+.line img[src*="can-"], .toast img[src*="can-"]{object-fit:contain; border-radius:0}
+.line h4{margin:0; font-family:var(--f-head); font-size:1.02rem; line-height:1.2}
+.line .l-sub{font-size:.78rem; color:var(--cream-dim); margin:2px 0 8px}
+.line .qty{height:34px; display:inline-flex}
+.line .qty button{width:32px; min-height:32px; font-size:1rem}
+.line .qty output{min-width:24px; font-size:.9rem}
+.line .l-right{text-align:right; display:flex; flex-direction:column; gap:8px; align-items:flex-end}
+.line .l-price{font-weight:600; color:var(--gold)}
+.link-btn{background:none; border:0; padding:0; font-size:.76rem; color:var(--cream-dim); text-decoration:underline; text-underline-offset:3px}
+.link-btn:hover{color:var(--red)}
+.empty{text-align:center; padding:60px 10px; color:var(--cream-dim)}
+.empty svg{width:120px; margin:0 auto 18px}
+.drawer-foot{padding:20px 24px 26px; border-top:1px solid var(--line); background:rgba(0,0,0,.2)}
+.sum-row{display:flex; justify-content:space-between; margin:4px 0; color:var(--cream-dim); font-size:.92rem}
+.sum-row.total{color:var(--cream); font-size:1.15rem; font-weight:600; margin:10px 0 16px}
+.sum-row.total span:last-child{color:var(--gold); font-family:var(--f-head)}
+.drawer-foot .btn{width:100%; justify-content:center}
+.drawer-foot .fine{font-size:.74rem; color:var(--cream-dim); text-align:center; margin:12px 0 0}
+.icon-btn{width:40px; height:40px; border-radius:50%; border:1px solid rgba(255,240,204,.25); background:transparent; display:grid; place-items:center; color:var(--cream)}
+.icon-btn:hover{border-color:var(--gold); color:var(--gold)}
+
+/* ============ MODALS / TOAST ============ */
+.modal{position:fixed; inset:0; z-index:150; display:none; place-items:center; padding:20px; background:rgba(5,8,20,.75); backdrop-filter:blur(8px)}
+.modal.open{display:grid; animation:panelIn .45s var(--ease)}
+.modal-card{
+  position:relative; width:min(520px, 100%); text-align:center; padding:44px clamp(22px, 5vw, 44px) 36px; border-radius:26px; overflow:hidden;
+  background:radial-gradient(ellipse at 50% 0%, rgba(197,47,131,.35), transparent 60%), linear-gradient(180deg, #23123f, #101B38);
+  border:1px solid var(--line); box-shadow:0 40px 100px rgba(0,0,0,.6), 0 0 80px -20px rgba(245,199,106,.35)
+}
+.modal-card .logo-md{font-family:var(--f-logo); font-size:3.4rem; line-height:1; margin:0}
+.modal-card h2{font-family:var(--f-head); font-size:1.6rem; margin:.4em 0 .3em}
+.modal-card p{color:var(--cream-dim); margin:0 0 24px}
+.modal-actions{display:flex; gap:12px; justify-content:center; flex-wrap:wrap}
+.modal-card .tiny{font-size:.75rem; color:var(--cream-dim); margin:22px 0 0}
+.age-no{display:none; color:#FFB4C0 !important; margin-top:16px !important}
+.receipt{text-align:left; margin:0 0 24px; padding:16px 18px; border-radius:14px; background:rgba(0,0,0,.25); border:1px dashed var(--line); font-size:.9rem}
+.receipt div{display:flex; justify-content:space-between; gap:12px; padding:3px 0; color:var(--cream-dim)}
+.receipt div.t{border-top:1px solid var(--line); margin-top:8px; padding-top:10px; color:var(--cream); font-weight:600}
+.toast{
+  position:fixed; left:50%; bottom:28px; z-index:140; transform:translate(-50%, 140%); transition:transform .5s var(--ease);
+  display:flex; align-items:center; gap:14px; padding:10px 12px 10px 10px; border-radius:16px; max-width:calc(100% - 32px);
+  background:#1d1442; border:1px solid var(--gold); box-shadow:0 20px 50px rgba(0,0,0,.6), 0 0 30px rgba(245,199,106,.25)
+}
+.toast.show{transform:translate(-50%, 0)}
+.toast img{width:44px; height:54px; object-fit:cover; border-radius:8px}
+.toast .t-text{font-size:.9rem; line-height:1.3}
+.toast .t-text b{color:var(--gold)}
+.toast .btn{padding:.6em 1em; font-size:.74rem}
+
+/* ============ FOOTER ============ */
+.footer{background:#080D20; border-top:1px solid var(--line); padding:70px 0 34px; position:relative; overflow:hidden}
+.footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1.3fr; gap:40px}
+.footer .brand-word{font-size:2.6rem}
+.footer h5{font-size:.74rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin:0 0 14px; font-weight:600}
+.footer ul{list-style:none; padding:0; margin:0; display:grid; gap:8px}
+.footer ul button{background:none; border:0; padding:0; color:var(--cream-dim); font-size:.95rem}
+.footer ul button:hover{color:var(--gold)}
+.footer p{color:var(--cream-dim); font-size:.92rem}
+.signup{display:flex; gap:8px; margin-top:10px}
+.signup input{flex:1; min-width:0; background:rgba(255,240,204,.06); border:1px solid rgba(255,240,204,.2); border-radius:999px; padding:.8em 1.1em; color:var(--cream); font:inherit; font-size:.9rem}
+.signup input::placeholder{color:rgba(255,240,204,.45)}
+.signup .btn{padding:.8em 1.2em}
+.legal{margin-top:50px; padding-top:24px; border-top:1px solid rgba(255,240,204,.1); display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; font-size:.8rem; color:rgba(255,240,204,.5)}
+.legal strong{color:var(--gold); font-weight:600; letter-spacing:.14em}
+
+/* ============ RESPONSIVE ============ */
+@media (max-width:1024px){
+  .flavor-cards{grid-template-columns:repeat(2, 1fr)}
+  .values{grid-template-columns:repeat(2, 1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:900px){
+  :root{--header-h:112px}
+  .site-header .wrap{flex-wrap:wrap; gap:0; align-content:center}
+  .site-header .brand{height:56px}
+  .cart-btn{margin-left:auto}
+  .tabs{order:3; width:100%; margin:0; overflow-x:auto; scrollbar-width:none; padding-bottom:8px; justify-content:flex-start}
+  .tabs::-webkit-scrollbar{display:none}
+  .tab{flex:none; font-size:.74rem; padding:.55em .9em}
+  .hero-inner, .split, .flavor-body, .story-grid, .shop-grid{grid-template-columns:1fr}
+  .hero-inner{padding-top:150px; text-align:center}
+  .logo-xl{transform:rotate(-4deg); transform-origin:center}
+  .tagline, .hero-ctas, .hero-meta{justify-content:center}
+  .hero-copy .lede{margin-inline:auto}
+  .arch{margin:20px auto 0; max-width:400px}
+  .neon-sign{left:-10px; font-size:1.3rem}
+  .moon{right:4%; top:7%}
+  .trio{grid-template-columns:1fr}
+  .process{grid-template-columns:1fr; gap:36px}
+  .process::before{display:none}
+  .flavor-art{min-height:420px}
+  .flavor-can{height:400px}
+  .flavor-info{text-align:left}
+  .story-photo{max-width:460px; margin:0 auto}
+  .story-photo .badge{left:-8px}
+}
+@media (max-width:560px){
+  body{font-size:16px}
+  .flavor-cards{grid-template-columns:1fr 1fr; gap:12px}
+  .fcard img{height:200px}
+  .fcard .can-wrap{padding:18px 18px 0}
+  .fcard .meta{padding:12px 14px 16px}
+  .fcard h3{font-size:1.05rem}
+  .values{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .specs{grid-template-columns:repeat(3, 1fr); width:100%}
+  .spec{padding:12px}
+  .banner{min-height:440px}
+  .thumbs{grid-template-columns:repeat(6, 1fr); gap:6px}
+  .cart-btn .label{display:none}
+  .flavor-nav{margin-left:0}
+  .lantern.hide-sm{display:none}
+  .tabs{justify-content:space-between}
+  .tab{letter-spacing:.08em; padding:.5em .5em; font-size:.7rem}
+  .tagline{letter-spacing:.3em; gap:10px}
+  .tagline::before,.tagline::after{width:22px}
+  .moon{width:110px; right:-10px; top:120px; opacity:.6}
+}
+@media (prefers-reduced-motion:reduce){
+  *, *::before, *::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ SVG SPRITE ============ -->
+<svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="gRed" cx=".45" cy=".42" r=".62">
+      <stop offset="0" stop-color="#FFE7A6"/><stop offset=".3" stop-color="#FF9B52"/><stop offset=".68" stop-color="#D83950"/><stop offset="1" stop-color="#6E0C24"/>
+    </radialGradient>
+    <radialGradient id="gGold" cx=".45" cy=".42" r=".62">
+      <stop offset="0" stop-color="#FFF8DD"/><stop offset=".35" stop-color="#F9D77F"/><stop offset=".72" stop-color="#E2932E"/><stop offset="1" stop-color="#7C3F0E"/>
+    </radialGradient>
+    <linearGradient id="gCap" x1="0" x2="1"><stop offset="0" stop-color="#A36B22"/><stop offset=".5" stop-color="#FFE39A"/><stop offset="1" stop-color="#A36B22"/></linearGradient>
+  </defs>
+  <symbol id="lantern-red" viewBox="0 0 80 150">
+    <g class="flicker">
+      <rect x="26" y="15" width="28" height="9" rx="2.5" fill="url(#gCap)"/>
+      <ellipse cx="40" cy="58" rx="37" ry="35" fill="url(#gRed)"/>
+      <g fill="none" stroke="#7a1026" stroke-opacity=".5" stroke-width="1.3">
+        <ellipse cx="40" cy="58" rx="26" ry="35"/><ellipse cx="40" cy="58" rx="13" ry="35"/><path d="M40 23v70"/>
+      </g>
+      <path d="M8 46 q32 -8 64 0 M5 58 h70 M8 70 q32 8 64 0" fill="none" stroke="#FFD27A" stroke-opacity=".35" stroke-width="1"/>
+      <rect x="26" y="91" width="28" height="9" rx="2.5" fill="url(#gCap)"/>
+    </g>
+    <path d="M40 0v16 M40 100v8" stroke="#F5C76A" stroke-width="1.8"/>
+    <circle cx="40" cy="110" r="3.4" fill="#F5C76A"/>
+    <path d="M36 113 33 147 M40 113v36 M44 113 47 147" stroke="#D83950" stroke-width="2.2" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="lantern-gold" viewBox="0 0 80 150">
+    <g class="flicker">
+      <rect x="26" y="15" width="28" height="9" rx="2.5" fill="#B0262F"/>
+      <ellipse cx="40" cy="58" rx="33" ry="35" fill="url(#gGold)"/>
+      <g fill="none" stroke="#8a4a12" stroke-opacity=".45" stroke-width="1.3">
+        <ellipse cx="40" cy="58" rx="22" ry="35"/><ellipse cx="40" cy="58" rx="10" ry="35"/>
+      </g>
+      <rect x="26" y="91" width="28" height="9" rx="2.5" fill="#B0262F"/>
+    </g>
+    <path d="M40 0v16 M40 100v8" stroke="#F5C76A" stroke-width="1.8"/>
+    <circle cx="40" cy="110" r="3.4" fill="#D83950"/>
+    <path d="M37 113 35 145 M40 113v34 M43 113 45 145" stroke="#F5C76A" stroke-width="2" stroke-linecap="round"/>
+  </symbol>
+  <!-- auspicious cloud (xiangyun) -->
+  <symbol id="cloud" viewBox="0 0 220 90">
+    <path d="M12 74 C2 74 0 60 10 55 C6 41 24 33 36 41 C40 22 66 18 76 34 C86 14 116 14 122 34 C134 22 158 28 156 46 C172 40 188 52 182 64 C196 62 212 66 210 74 Z"
+          fill="#101B38" fill-opacity=".55" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+    <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M36 60 c-6 -12 10 -18 14 -8 c3 7 -6 10 -8 5"/>
+      <path d="M82 52 c-4 -14 16 -20 20 -8 c3 9 -8 12 -10 5"/>
+      <path d="M134 58 c-4 -12 14 -16 17 -6 c2 7 -7 9 -9 4"/>
+      <path d="M20 82 H196" stroke-opacity=".5"/>
+    </g>
+  </symbol>
+  <symbol id="corner" viewBox="0 0 46 46">
+    <g fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 44V12C2 6 6 2 12 2h32"/><path d="M8 44V16c0-5 3-8 8-8h28"/><circle cx="16" cy="16" r="3" fill="currentColor"/></g>
+  </symbol>
+  <symbol id="ornament" viewBox="0 0 120 20">
+    <g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M0 10h44M76 10h44"/><path d="M50 10c0-5 4-8 10-8s10 3 10 8-4 8-10 8-10-3-10-8z"/><circle cx="60" cy="10" r="3" fill="currentColor"/><path d="M44 10l-4-4m4 4-4 4M76 10l4-4m-4 4 4 4"/></g>
+  </symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 12H6.2z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></g></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-fruit" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="28" r="14"/><path d="M24 14c0-5 3-8 7-9M24 14c-4-5-10-5-12-3 3 4 8 5 12 3z"/><path d="M17 26a7 7 0 0 1 5-6"/></g></symbol>
+  <symbol id="i-tea" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 20h28v6a14 14 0 0 1-28 0z"/><path d="M36 22h3a4 4 0 0 1 0 8h-4"/><path d="M6 42h32"/><path d="M16 14c0-3 3-3 3-6M23 14c0-3 3-3 3-6"/></g></symbol>
+  <symbol id="i-spirit" viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6h20l-2 14a8 8 0 0 1-16 0z"/><path d="M24 28v12M16 42h16"/><path d="M16 14h16"/><circle cx="34" cy="8" r="1.5" fill="currentColor"/><circle cx="38" cy="14" r="1" fill="currentColor"/></g></symbol>
+  <symbol id="i-chop" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 26 26 4M10 28 28 9"/><path d="M4 20c4 6 12 8 20 6"/></g></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/></g></symbol>
+</svg>
+
+<!-- ============ AGE GATE ============ -->
+<div class="modal" id="ageGate" role="dialog" aria-modal="true" aria-labelledby="ageTitle">
+  <div class="modal-card">
+    <p class="logo-md gold-text">Lucky Glow</p>
+    <p class="kicker" style="margin:10px 0 0">Fruit Tea After Dark</p>
+    <h2 id="ageTitle">Are you of legal drinking age?</h2>
+    <p>Lucky Glow is a vodka fruit tea. You must be 21 or older to enter.</p>
+    <div class="modal-actions">
+      <button class="btn btn-gold" id="ageYes">Yes, I'm 21+</button>
+      <button class="btn btn-ghost" id="ageNo">Not yet</button>
+    </div>
+    <p class="age-no" id="ageNoMsg">Come back when you're 21. The lanterns will still be glowing.</p>
+    <p class="tiny">By entering, you agree to enjoy responsibly.</p>
+  </div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header class="site-header">
+  <div class="wrap">
+    <button class="brand" data-go="home" aria-label="Lucky Glow home">
+      <span class="brand-word">Lucky Glow</span><span class="seal" aria-hidden="true">幸光</span>
+    </button>
+    <nav class="tabs" role="tablist" aria-label="Site sections">
+      <button class="tab" role="tab" id="tab-home" aria-controls="panel-home" data-tab="home">Home</button>
+      <button class="tab" role="tab" id="tab-flavors" aria-controls="panel-flavors" data-tab="flavors">Flavors</button>
+      <button class="tab" role="tab" id="tab-gallery" aria-controls="panel-gallery" data-tab="gallery">After Dark</button>
+      <button class="tab" role="tab" id="tab-story" aria-controls="panel-story" data-tab="story">Our Story</button>
+      <button class="tab" role="tab" id="tab-shop" aria-controls="panel-shop" data-tab="shop">Shop</button>
+    </nav>
+    <button class="cart-btn" id="cartBtn" aria-label="Open cart">
+      <svg aria-hidden="true"><use href="#i-bag"/></svg><span class="label">Cart</span>
+      <span class="cart-count" id="cartCount" data-zero="true">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<!-- =========================================================
+     HOME
+     ========================================================= -->
+<section class="panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+  <div class="hero">
+    <div class="stars" id="stars"></div>
+    <div class="moon" aria-hidden="true"></div>
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <svg class="lantern-line" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 10 Q360 70 720 30 T1440 14" fill="none" stroke="#F5C76A" stroke-opacity=".5" stroke-width="1.5"/>
+    </svg>
+    <div class="lanterns" aria-hidden="true" id="lanterns"></div>
+    <div class="cloud" style="width:260px; left:-40px; bottom:22%; --t:50s" aria-hidden="true"><svg><use href="#cloud"/></svg></div>
+    <div class="cloud" style="width:200px; right:4%; top:38%; --t:42s; opacity:.4" aria-hidden="true"><svg><use href="#cloud"/></svg></div>
+
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1 class="logo-xl gold-text"><span>Lucky</span><span>Glow</span></h1>
+        <p class="tagline">Fruit Tea After Dark</p>
+        <p class="lede">Real fruit juice, freshly brewed tea and smooth vodka, inspired by the neon-lit night markets of Asia. Four legendary flavors, one glowing night.</p>
+        <div class="hero-ctas">
+          <button class="btn" data-add="variety">Add the 4-Pack <span class="price-pill">$17.99</span></button>
+          <button class="btn btn-ghost" data-go="flavors">Meet the Flavors</button>
+        </div>
+        <div class="hero-meta"><span><b>5%</b> ALC/VOL</span><span><b>4</b> Flavors</span><span><b>355</b> mL Cans</span></div>
+      </div>
+      <div style="position:relative">
+        <div class="arch"><img src="/drinkluckyglow/images/collection.jpg" alt="The four Lucky Glow cans lined up on a wet table at a lantern-lit night market" width="1254" height="1254"></div>
+        <div class="neon-sign" aria-hidden="true">夜市</div>
+      </div>
+    </div>
+
+    <div class="hero-waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <defs>
+          <pattern id="crest" width="240" height="140" patternUnits="userSpaceOnUse">
+            <path d="M0 140V86c40 0 62-46 110-56 38-8 66 10 62 32-3 16-24 18-29 6-4-10 8-16 16-10 8-18-22-26-40-12-20 16-10 54 30 58 40 4 70-10 91-18v104z" fill="#C52F83" fill-opacity=".35" stroke="#F5C76A" stroke-opacity=".55" stroke-width="1.5"/>
+          </pattern>
+          <pattern id="crest2" width="300" height="140" patternUnits="userSpaceOnUse" x="-90">
+            <path d="M0 140V100c50 0 80-50 140-58 46-6 78 14 72 40-4 18-30 20-34 6-3-12 10-18 18-12 6-20-26-30-48-14-24 18-8 56 40 56 44 0 80-16 112-24v96z" fill="#101B38" stroke="#F5C76A" stroke-opacity=".8" stroke-width="1.6"/>
+          </pattern>
+        </defs>
+        <rect width="1440" height="140" fill="url(#crest)"/>
+        <rect width="1440" height="140" fill="url(#crest2)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marquee"></div>
+  </div>
+
+  <!-- Flavor cards -->
+  <div class="section seigaiha">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="ornament"><svg><use href="#ornament"/></svg></span>
+        <p class="kicker">The Collection</p>
+        <h2 class="h-display">Four spirits <em>of the night</em></h2>
+        <p class="lede">A dragon, a panda, a tiger and a peacock, each guarding a different fruit tea. Pick your guardian for the night.</p>
+      </div>
+      <div class="flavor-cards" id="flavorCards"></div>
+    </div>
+  </div>
+
+  <!-- Four pack feature -->
+  <div class="section" style="background:linear-gradient(180deg, var(--navy), var(--plum))">
+    <div class="wrap split">
+      <div class="framed" style="aspect-ratio:1">
+        <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+        <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+        <img src="/drinkluckyglow/images/four-pack.jpg" alt="Lucky Glow four-pack carrier in deep purple with gold dragon and lantern illustrations" loading="lazy">
+      </div>
+      <div>
+        <p class="kicker">The Night Market Variety Pack</p>
+        <h2 class="h-display">One of each. <em>Four ways</em> to glow.</h2>
+        <p class="price-big">$17.99 <small>4 × 355 mL cans</small></p>
+        <ul class="ticks">
+          <li>Passionfruit Green Tea, Lychee Jasmine, Mango Pomelo and Peach Oolong</li>
+          <li>Made with real fruit juice and freshly brewed tea</li>
+          <li>Smooth vodka base, 5% ALC/VOL. Best served ice-cold</li>
+        </ul>
+        <div class="hero-ctas" style="justify-content:flex-start">
+          <button class="btn" data-add="variety">Add to Cart <span class="price-pill">$17.99</span></button>
+          <button class="btn btn-ghost" data-go="shop">View Details</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trio -->
+  <div class="section seigaiha" style="background-color:var(--plum); background-image:var(--seigaiha-plum)">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What's in the can</p>
+        <h2 class="h-display">Fruit. Tea. <em>After dark.</em></h2>
+      </div>
+      <div class="trio">
+        <div class="trio-item"><div class="icon"><svg><use href="#i-fruit"/></svg></div><h3>Real Fruit Juice</h3><p>Passionfruit, lychee, mango, pomelo and peach, the stars of every fruit tea stall.</p></div>
+        <div class="trio-item"><div class="icon"><svg><use href="#i-tea"/></svg></div><h3>Brewed Tea</h3><p>Green tea, jasmine and oolong, brewed the way specialty tea shops do it.</p></div>
+        <div class="trio-item"><div class="icon"><svg><use href="#i-spirit"/></svg></div><h3>Smooth Vodka</h3><p>A clean vodka base that lets the fruit and tea glow, at an easy 5% ALC/VOL.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Banner -->
+  <div class="section" style="background:var(--navy)">
+    <div class="wrap">
+      <div class="banner">
+        <img src="/drinkluckyglow/images/friends-city-lights.jpg" alt="Friends laughing on a city street at night, each holding a different Lucky Glow can" loading="lazy">
+        <div class="content">
+          <p class="kicker">After Dark</p>
+          <blockquote>Where the night market never closes.</blockquote>
+          <p class="lede" style="margin:14px 0 24px">Rooftops, karaoke rooms, late-night food stalls. See where Lucky Glow goes after the sun sets.</p>
+          <button class="btn btn-gold" data-go="gallery">Explore After Dark</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     FLAVORS
+     ========================================================= -->
+<section class="panel" id="panel-flavors" role="tabpanel" aria-labelledby="tab-flavors">
+  <div class="flavor-stage">
+    <div class="wrap">
+      <div class="section-head" style="margin-bottom:28px">
+        <p class="kicker" style="color:var(--fc)">Meet the Four</p>
+      </div>
+      <div class="flavor-picker" role="tablist" aria-label="Choose a flavor" id="flavorPicker"></div>
+      <div class="flavor-body">
+        <div class="flavor-art">
+          <div class="ring"></div>
+          <div class="halo"></div>
+          <div class="glyph-big" id="fGlyph" aria-hidden="true">龍</div>
+          <div class="cloud" style="width:180px; left:0; bottom:16%; z-index:3; --t:24s" aria-hidden="true"><svg><use href="#cloud"/></svg></div>
+          <div class="cloud" style="width:140px; right:2%; top:14%; z-index:1; --t:30s" aria-hidden="true"><svg><use href="#cloud"/></svg></div>
+          <img class="flavor-can" id="fCan" src="/drinkluckyglow/images/can-dragon.webp" alt="">
+        </div>
+        <div class="flavor-info" id="fInfo" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     AFTER DARK (GALLERY)
+     ========================================================= -->
+<section class="panel" id="panel-gallery" role="tabpanel" aria-labelledby="tab-gallery">
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="ornament"><svg><use href="#ornament"/></svg></span>
+        <p class="kicker">After Dark</p>
+        <h2 class="h-display">The night is <em>just getting started</em></h2>
+        <p class="lede">Lantern-lit markets, karaoke encores, city streets and cozy nights in. Lucky Glow shows up wherever the good stories happen.</p>
+      </div>
+      <div class="gallery" id="gallery"></div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     OUR STORY (ABOUT)
+     ========================================================= -->
+<section class="panel" id="panel-story" role="tabpanel" aria-labelledby="tab-story">
+  <div class="story-hero">
+    <div class="wrap story-grid">
+      <div class="story-text">
+        <p class="kicker">Our Story</p>
+        <h2 class="h-display">Born in the glow of <em>the night market</em></h2>
+        <p class="drop-cap">Lucky Glow started with a simple memory: walking through a night market after dark, lanterns overhead, the smell of grilled skewers in the air, a cold fruit tea in hand from a stall with a line around the corner.</p>
+        <p>The fruit tea shops of East and Southeast Asia make drinks that are <strong>bright, fresh and full of real fruit</strong>, built on tea that's actually brewed. We wanted to capture that magic for the grown-up hours, so we added <strong>smooth vodka</strong> and named it for the light that makes those nights feel lucky.</p>
+        <p>Our cans borrow from the art we grew up loving: the rolling waves of ukiyo-e woodblock prints, the gold-ink detail of Chinese decorative painting, and the dragons, pandas, tigers and peacocks that stand for courage, joy, strength and beauty.</p>
+        <div class="seal-card">
+          <span class="seal" aria-hidden="true">幸光</span>
+          <p><b>幸光 · "lucky light"</b><br>The seal on every can. A little wish for good fortune, good company and a night worth remembering.</p>
+        </div>
+      </div>
+      <div class="story-photo">
+        <div class="framed">
+          <svg class="corner tl"><use href="#corner"/></svg><svg class="corner tr"><use href="#corner"/></svg>
+          <svg class="corner bl"><use href="#corner"/></svg><svg class="corner br"><use href="#corner"/></svg>
+          <img src="/drinkluckyglow/images/night-market-celebration.jpg" alt="A crowd of friends celebrating at a night market under a glowing Lucky Glow sign" loading="lazy">
+        </div>
+        <div class="badge" aria-hidden="true"><div><b>Lucky</b>Fruit Tea<br>After Dark</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section seigaiha" style="padding-top:80px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">How it's made</p>
+        <h2 class="h-display">Three things, <em>done right</em></h2>
+      </div>
+      <div class="process">
+        <div class="step"><div class="num"><svg><use href="#i-fruit"/></svg></div><h3>Squeeze the fruit</h3><p>We start with real fruit juice: tart passionfruit, floral lychee, sunny mango and pomelo, ripe peach.</p></div>
+        <div class="step"><div class="num"><svg><use href="#i-tea"/></svg></div><h3>Brew the tea</h3><p>Green tea, jasmine and oolong are brewed like they are in the best tea shops, never swapped for flavoring.</p></div>
+        <div class="step"><div class="num"><svg><use href="#i-spirit"/></svg></div><h3>Add the glow</h3><p>A smooth vodka base brings it to 5% ALC/VOL: light, bright and made for sharing.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="background:linear-gradient(180deg, var(--navy), var(--plum)); padding-top:40px">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">What we stand for</p>
+        <h2 class="h-display">Made for <em>the moment</em></h2>
+      </div>
+      <div class="values">
+        <div class="value"><div class="v-glyph">果</div><h4>Real ingredients</h4><p>Fruit juice and brewed tea first. If it doesn't taste like the stall down the street, it doesn't go in the can.</p></div>
+        <div class="value"><div class="v-glyph">藝</div><h4>Art on every can</h4><p>Inspired by woodblock prints and decorative painting, reimagined in neon jewel tones.</p></div>
+        <div class="value"><div class="v-glyph">夜</div><h4>Nights worth sharing</h4><p>Built for groups, karaoke rooms and late-night food runs. Better together.</p></div>
+        <div class="value"><div class="v-glyph">責</div><h4>Glow responsibly</h4><p>21+ only. Know your limits, look after your crew, and never drink and drive.</p></div>
+      </div>
+      <div style="text-align:center; margin-top:54px">
+        <button class="btn" data-go="shop">Shop the 4-Pack <span class="price-pill">$17.99</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SHOP
+     ========================================================= -->
+<section class="panel" id="panel-shop" role="tabpanel" aria-labelledby="tab-shop">
+  <div class="section" style="padding-top:60px">
+    <div class="wrap shop-grid">
+      <div class="shop-gallery">
+        <div class="main"><img id="shopMain" src="/drinkluckyglow/images/four-pack.jpg" alt="Lucky Glow four-pack"></div>
+        <div class="thumbs" id="shopThumbs"></div>
+      </div>
+      <div class="shop-info">
+        <p class="kicker">Vodka Fruit Tea · 4 × 355 mL</p>
+        <h1 id="shopTitle">Night Market Variety 4-Pack</h1>
+        <p class="sub" id="shopSub">One of each flavor: Passionfruit Green Tea, Lychee Jasmine, Mango Pomelo and Peach Oolong.</p>
+        <p class="price-big">$17.99 <small>per 4-pack</small></p>
+
+        <span class="opt-label" id="optLabel">Choose your pack: <b id="optName">Variety</b></span>
+        <div class="options" role="radiogroup" aria-labelledby="optLabel" id="options"></div>
+
+        <div class="buy-row">
+          <div class="qty" aria-label="Quantity">
+            <button type="button" id="qMinus" aria-label="Decrease quantity">−</button>
+            <output id="qVal" aria-live="polite">1</output>
+            <button type="button" id="qPlus" aria-label="Increase quantity">+</button>
+          </div>
+          <button class="btn" id="addBtn">Add to Cart <span class="price-pill" id="addPrice">$17.99</span></button>
+        </div>
+        <div class="demo-note"><svg width="18" height="18" style="flex:none; margin-top:2px; color:#4fd1bf"><use href="#i-info"/></svg>
+          <span>Demo store: this cart is simulated. No real orders are placed and no payment is collected.</span></div>
+
+        <div class="details">
+          <details open>
+            <summary>What's inside</summary>
+            <div class="d-body" id="insideBody"></div>
+          </details>
+          <details>
+            <summary>Made with</summary>
+            <div class="d-body">Real fruit juice, freshly brewed tea and vodka. 5% ALC/VOL. Each can is 355 mL (12 fl oz).</div>
+          </details>
+          <details>
+            <summary>Serving ritual</summary>
+            <div class="d-body">Chill it cold, pour it over ice with a slice of fresh fruit, or drink it straight from the can. Pairs best with street food, good friends and a full moon.</div>
+          </details>
+          <details>
+            <summary>Responsible drinking</summary>
+            <div class="d-body">For adults 21+ only. Please enjoy responsibly and never drink and drive.</div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <span class="brand-word">Lucky Glow</span>
+        <p class="kicker" style="margin:8px 0 14px">Fruit Tea After Dark</p>
+        <p style="max-width:32ch">An Asian night-market inspired vodka fruit tea. Real fruit, brewed tea, a little bit of luck.</p>
+      </div>
+      <div>
+        <h5>Explore</h5>
+        <ul><li><button data-go="home">Home</button></li><li><button data-go="flavors">Flavors</button></li><li><button data-go="gallery">After Dark</button></li><li><button data-go="story">Our Story</button></li><li><button data-go="shop">Shop</button></li></ul>
+      </div>
+      <div>
+        <h5>Flavors</h5>
+        <ul id="footFlavors"></ul>
+      </div>
+      <div>
+        <h5>Join the Glow List</h5>
+        <p>New flavors, pop-up night markets and limited drops.</p>
+        <form class="signup" id="signup">
+          <label class="sr-only" for="email">Email address</label>
+          <input id="email" type="email" placeholder="you@example.com" required>
+          <button class="btn btn-gold" type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="legal">
+      <span><strong>21+ ONLY.</strong> Please enjoy responsibly. Never drink and drive.</span>
+      <span>© 2026 Lucky Glow. Demo site, no real purchases.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ CART DRAWER ============ -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <h2 id="cartTitle">Your Cart</h2>
+    <button class="icon-btn" id="cartClose" aria-label="Close cart"><svg width="20" height="20"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot">
+    <div class="sum-row"><span>Subtotal</span><span id="subTotal">$0.00</span></div>
+    <div class="sum-row"><span>Shipping</span><span>Calculated at checkout</span></div>
+    <div class="sum-row total"><span>Estimated total</span><span id="grandTotal">$0.00</span></div>
+    <button class="btn btn-gold" id="checkoutBtn">Checkout</button>
+    <p class="fine">Simulated checkout. No payment information is collected.</p>
+  </div>
+</aside>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="modal-card">
+    <p class="logo-md gold-text">Lucky Glow</p>
+    <h2 id="coTitle">Thanks for glowing with us!</h2>
+    <p>This is a demo store, so no order was placed and no payment was taken. Here's what your night market haul would have been:</p>
+    <div class="receipt" id="receipt"></div>
+    <div class="modal-actions">
+      <button class="btn btn-gold" id="coDone">Clear Cart &amp; Keep Exploring</button>
+      <button class="btn btn-ghost" id="coBack">Back to Cart</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ LIGHTBOX & TOAST ============ -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="icon-btn close" id="lbClose" aria-label="Close photo"><svg width="20" height="20"><use href="#i-close"/></svg></button>
+  <figure style="margin:0"><img id="lbImg" src="" alt=""><p id="lbCap"></p></figure>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite">
+  <img id="toastImg" src="/drinkluckyglow/images/four-pack.jpg" alt="">
+  <div class="t-text" id="toastText"></div>
+  <button class="btn btn-gold" id="toastView">View Cart</button>
+</div>
+
+<script>
+(() => {
+  const PRICE = 17.99;
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const money = n => '$' + n.toFixed(2);
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const store = {
+    get(k, d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d }catch(e){ return d } },
+    set(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
+  };
+
+  /* ---------------- DATA ---------------- */
+  const FLAVORS = [
+    { id:'dragon', animal:'The Dragon', glyph:'龍', name:'Passionfruit Green Tea', img:'/drinkluckyglow/images/can-dragon.webp',
+      colors:{fa:'#2A0E4A', fb:'#7B3FC4', fc:'#F5C76A', fd:'#12062A', fx:'#F08A2E'}, card:['#2A0E4A','#7B3FC4','#F5A24E'],
+      desc:'Fierce and electric. Tart, tropical passionfruit wrapped around crisp, grassy green tea, with a flicker of citrus heat like dragon fire on the finish.',
+      notes:['Tart passionfruit','Crisp green tea','Citrus spark','Bold finish'],
+      pairing:'Spicy lamb skewers, scallion pancakes and anything off the grill.', mood:'Bold' },
+    { id:'panda', animal:'The Panda', glyph:'熊', name:'Lychee Jasmine', img:'/drinkluckyglow/images/can-panda.webp',
+      colors:{fa:'#4A0A2C', fb:'#C52F83', fc:'#F7B2CC', fd:'#1E0514', fx:'#F5C76A'}, card:['#4A0A2C','#C52F83','#F7A8C4'],
+      desc:'Sweet, floral and impossibly easy-going. Juicy lychee meets fragrant jasmine tea under a canopy of cherry blossoms. Soft, bright and dangerously drinkable.',
+      notes:['Juicy lychee','Jasmine blossom','Rose petal','Silky & light'],
+      pairing:'Soup dumplings, fluffy bao and a plate of strawberry mochi.', mood:'Playful' },
+    { id:'tiger', animal:'The Tiger', glyph:'虎', name:'Mango Pomelo', img:'/drinkluckyglow/images/can-tiger.webp',
+      colors:{fa:'#053A2C', fb:'#0E8A5F', fc:'#F7C843', fd:'#021A14', fx:'#F39A2B'}, card:['#053A2C','#0E8A5F','#F7C843'],
+      desc:'Sunny with a roar. Ripe golden mango and zesty pomelo, inspired by the classic dessert, lifted with tea and a bright, fearless pop of citrus.',
+      notes:['Ripe mango','Zesty pomelo','Golden citrus','Tropical bite'],
+      pairing:'Crispy popcorn chicken, papaya salad and late-night fried rice.', mood:'Fearless' },
+    { id:'peacock', animal:'The Peacock', glyph:'雀', name:'Peach Oolong', img:'/drinkluckyglow/images/can-peacock.webp',
+      colors:{fa:'#0B1A45', fb:'#1FA5A8', fc:'#F5C76A', fd:'#050C22', fx:'#2BC4C0'}, card:['#0B1A45','#0F7C8C','#2BC4C0'],
+      desc:'Elegant and a little mysterious. Toasty, roasted oolong and ripe white peach unfold like a peacock’s tail, with a smooth, honeyed finish.',
+      notes:['White peach','Roasted oolong','Honeyed','Smooth finish'],
+      pairing:'Grilled squid, sweet potato balls and a bag of egg waffles.', mood:'Elegant' }
+  ];
+  const PACKS = {
+    variety: { title:'Night Market Variety 4-Pack', short:'Variety 4-Pack', sub:'One of each flavor: Passionfruit Green Tea, Lychee Jasmine, Mango Pomelo and Peach Oolong.', img:'/drinkluckyglow/images/four-pack.jpg', color:'#F5C76A',
+      inside:'<ul><li>1 × Passionfruit Green Tea (Dragon)</li><li>1 × Lychee Jasmine (Panda)</li><li>1 × Mango Pomelo (Tiger)</li><li>1 × Peach Oolong (Peacock)</li></ul>' }
+  };
+  FLAVORS.forEach(f => PACKS[f.id] = {
+    title:`${f.name} 4-Pack`, short:`${f.name} 4-Pack`, sub:`Four cans of ${f.animal.replace('The ','')}-guarded ${f.name}. ${f.notes.slice(0,2).join(', ')}.`,
+    img:f.img, color:f.card[2], inside:`<ul><li>4 × ${f.name} (${f.animal.replace('The ','')})</li></ul>`
+  });
+
+  /* ---------------- AGE GATE ---------------- */
+  const gate = $('#ageGate');
+  if (!store.get('lg-age-ok', false)) { gate.classList.add('open'); setTimeout(() => $('#ageYes').focus(), 50); }
+  $('#ageYes').onclick = () => { store.set('lg-age-ok', true); gate.classList.remove('open'); };
+  $('#ageNo').onclick = () => { $('#ageNoMsg').style.display = 'block'; };
+
+  /* ---------------- TABS ---------------- */
+  const TABS = ['home','flavors','gallery','story','shop'];
+  let current = null;
+  function showTab(name, {scroll = true, push = true} = {}){
+    if (!TABS.includes(name)) name = 'home';
+    if (name === current) { if (scroll) window.scrollTo({top:0, behavior:reduceMotion ? 'auto' : 'smooth'}); return; }
+    current = name;
+    $$('.tab').forEach(t => { const on = t.dataset.tab === name; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; });
+    $$('.panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+    if (push) history.replaceState(null, '', '#' + name);
+    if (scroll) window.scrollTo({top:0, behavior:'auto'});
+    fireworks.toggle(name === 'home');
+  }
+  $$('.tab').forEach(t => t.addEventListener('click', () => showTab(t.dataset.tab)));
+  $('.tabs').addEventListener('keydown', e => {
+    if (!['ArrowLeft','ArrowRight'].includes(e.key)) return;
+    const i = TABS.indexOf(current), n = (i + (e.key === 'ArrowRight' ? 1 : -1) + TABS.length) % TABS.length;
+    showTab(TABS[n]); $('#tab-' + TABS[n]).focus();
+  });
+  document.addEventListener('click', e => {
+    const go = e.target.closest('[data-go]'); if (go) { showTab(go.dataset.go); if (go.dataset.flavor) setFlavor(go.dataset.flavor, true); }
+    const add = e.target.closest('[data-add]'); if (add) addToCart(add.dataset.add, 1);
+  });
+  window.addEventListener('hashchange', () => showTab(location.hash.slice(1), {push:false}));
+
+  /* ---------------- HERO DECOR ---------------- */
+  const starsEl = $('#stars');
+  for (let i = 0; i < 45; i++){
+    const s = document.createElement('i'); s.className = 'star';
+    const sz = Math.random() < .15 ? 3 : 2;
+    s.style.cssText = `left:${Math.random()*100}%;top:${Math.random()*70}%;width:${sz}px;height:${sz}px;--d:${3+Math.random()*4}s;--dl:${-Math.random()*6}s`;
+    starsEl.appendChild(s);
+  }
+  const LANTERNS = [
+    {x:3, w:58, drop:30, c:'red'}, {x:11, w:42, drop:64, c:'gold', sm:1}, {x:19, w:70, drop:44, c:'red'},
+    {x:30, w:46, drop:70, c:'red', sm:1}, {x:41, w:54, drop:46, c:'gold'}, {x:52, w:40, drop:26, c:'red', sm:1},
+    {x:62, w:62, drop:34, c:'red'}, {x:72, w:44, drop:20, c:'gold', sm:1}, {x:82, w:74, drop:12, c:'red'}, {x:93, w:50, drop:8, c:'gold'}
+  ];
+  $('#lanterns').innerHTML = LANTERNS.map((l,i) =>
+    `<div class="lantern ${l.c}${l.sm?' hide-sm':''}" style="left:${l.x}%;--w:${l.w}px;--drop:${l.drop}px;--s:${4+(i%3)}s;--dl:${-i*0.7}s"><svg viewBox="0 0 80 150"><use href="#lantern-${l.c}"/></svg></div>`
+  ).join('');
+
+  const mq = ['Passionfruit Green Tea','Lychee Jasmine','Mango Pomelo','Peach Oolong','Real Fruit · Brewed Tea · Vodka','5% ALC/VOL','Fruit Tea After Dark'];
+  const mqHTML = mq.map(t => `<span>${t}</span><i>✦</i>`).join('');
+  $('#marquee').innerHTML = mqHTML + mqHTML;
+
+  /* seigaiha wave pattern, generated so colors stay on-palette */
+  function seigaiha(fill, stroke){
+    const rows = [[-20,[0,40]],[-10,[20]],[0,[0,40]],[10,[20]],[20,[0,40]],[30,[20]],[40,[0,40]]];
+    let g = '';
+    rows.forEach(([y, xs]) => xs.forEach(x => {
+      g += `<circle cx='${x}' cy='${y}' r='19.5' fill='${fill}' stroke='${stroke}' stroke-width='1'/>`;
+      [14.5, 9.5, 4.5].forEach(r => g += `<circle cx='${x}' cy='${y}' r='${r}' fill='none' stroke='${stroke}' stroke-width='1'/>`);
+    }));
+    const svg = `<svg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'>${g}</svg>`;
+    return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  }
+  document.documentElement.style.setProperty('--seigaiha-navy', seigaiha('#101B38', 'rgba(245,199,106,0.09)'));
+  document.documentElement.style.setProperty('--seigaiha-plum', seigaiha('#321344', 'rgba(245,199,106,0.10)'));
+
+  /* ---------------- FIREWORKS ---------------- */
+  const fireworks = (() => {
+    const cv = $('#fireworks'), ctx = cv.getContext('2d');
+    const COLORS = ['#F5C76A','#FFE3A6','#D83950','#C52F83','#FF8FB8','#2BC4C0','#F39A2B'];
+    let parts = [], running = false, raf = 0, last = 0, nextBurst = 0, dpr = Math.min(devicePixelRatio || 1, 1.5);
+    let r = {width:0, height:0}, inView = true, wanted = false;
+    function size(){ const b = cv.getBoundingClientRect(); r = {width:b.width, height:b.height}; cv.width = r.width*dpr; cv.height = r.height*dpr; ctx.setTransform(dpr,0,0,dpr,0,0); }
+    function burst(){
+      const x = r.width * (0.08 + Math.random()*0.84), y = r.height * (0.08 + Math.random()*0.32);
+      const c = COLORS[Math.floor(Math.random()*COLORS.length)], c2 = COLORS[Math.floor(Math.random()*COLORS.length)];
+      const n = 46 + Math.floor(Math.random()*30), sp = 1.6 + Math.random()*1.4;
+      for (let i = 0; i < n; i++){
+        const a = (i/n)*Math.PI*2, v = sp*(0.7 + Math.random()*0.5);
+        parts.push({x, y, vx:Math.cos(a)*v, vy:Math.sin(a)*v, life:1, decay:0.008 + Math.random()*0.008, c:i%3 ? c : c2, px:x, py:y});
+      }
+    }
+    function frame(t){
+      raf = requestAnimationFrame(frame);
+      if (t - last < 32) return; last = t;
+      ctx.globalCompositeOperation = 'destination-out'; ctx.fillStyle = 'rgba(0,0,0,0.18)'; ctx.fillRect(0,0,r.width,r.height);
+      ctx.globalCompositeOperation = 'lighter';
+      if (t > nextBurst){ burst(); nextBurst = t + 1400 + Math.random()*1800; }
+      parts = parts.filter(p => p.life > 0);
+      for (const p of parts){
+        p.px = p.x; p.py = p.y; p.vx *= 0.97; p.vy = p.vy*0.97 + 0.036; p.x += p.vx*2; p.y += p.vy*2; p.life -= p.decay*2;
+        ctx.strokeStyle = p.c; ctx.globalAlpha = Math.max(p.life, 0) * 0.85; ctx.lineWidth = 1.6;
+        ctx.beginPath(); ctx.moveTo(p.px, p.py); ctx.lineTo(p.x, p.y); ctx.stroke();
+      }
+      ctx.globalAlpha = 1;
+    }
+    function toggle(want){
+      if (reduceMotion) return;
+      if (want !== undefined) wanted = want;
+      const on = wanted && inView && !document.hidden;
+      if (on && !running){ running = true; size(); nextBurst = 0; raf = requestAnimationFrame(frame); }
+      else if (!on && running){ running = false; cancelAnimationFrame(raf); parts = []; ctx.clearRect(0,0,cv.width,cv.height); }
+    }
+    addEventListener('resize', () => running && size());
+    document.addEventListener('visibilitychange', () => toggle());
+    new IntersectionObserver(([e]) => { inView = e.isIntersecting; toggle(); }).observe(cv);
+    return { toggle };
+  })();
+
+  /* ---------------- HOME FLAVOR CARDS ---------------- */
+  $('#flavorCards').innerHTML = FLAVORS.map(f => `
+    <button class="fcard" data-go="flavors" data-flavor="${f.id}" style="--c1:${f.card[0]};--c2:${f.card[1]};--cx:${f.card[2]}" aria-label="Explore ${f.name}">
+      <span class="glyph" aria-hidden="true">${f.glyph}</span>
+      <div class="can-wrap"><img src="${f.img}" alt="${f.name} can featuring ${f.animal.toLowerCase()}" loading="lazy"></div>
+      <div class="meta"><div class="animal">${f.animal}</div><h3>${f.name}</h3><span class="go">Explore</span></div>
+    </button>`).join('');
+  $('#footFlavors').innerHTML = FLAVORS.map(f => `<li><button data-go="flavors" data-flavor="${f.id}">${f.name}</button></li>`).join('');
+
+  /* ---------------- FLAVORS PANEL ---------------- */
+  const panelF = $('#panel-flavors');
+  $('#flavorPicker').innerHTML = FLAVORS.map(f =>
+    `<button class="fpick" role="tab" data-f="${f.id}" aria-selected="false"><img src="${f.img}" alt="">${f.animal.replace('The ','')}</button>`).join('');
+  let fIndex = 0;
+  function setFlavor(id, instant){
+    const i = FLAVORS.findIndex(f => f.id === id); if (i < 0) return;
+    const changed = i !== fIndex || !$('#fInfo').innerHTML;
+    fIndex = i; const f = FLAVORS[i];
+    Object.entries(f.colors).forEach(([k,v]) => panelF.style.setProperty('--' + k, v));
+    $$('.fpick').forEach(b => b.setAttribute('aria-selected', b.dataset.f === id));
+    $('#fGlyph').textContent = f.glyph;
+    const can = $('#fCan'); can.src = f.img; can.alt = `${f.name} can, illustrated with ${f.animal.toLowerCase()}`;
+    if (changed && !instant){ can.classList.remove('swap'); void can.offsetWidth; can.classList.add('swap'); }
+    const info = $('#fInfo');
+    info.innerHTML = `
+      <span class="animal-tag"><b>${f.glyph}</b>${f.animal} · ${f.mood}</span>
+      <h2>${f.name}</h2>
+      <p class="desc">${f.desc}</p>
+      <div class="notes">${f.notes.map(n => `<span class="note">${n}</span>`).join('')}</div>
+      <p class="pairing"><svg><use href="#i-chop"/></svg><span><b style="color:var(--cream)">Night market pairing:</b> ${f.pairing}</span></p>
+      <div class="specs"><div class="spec"><small>Alc/Vol</small><strong>5%</strong></div><div class="spec"><small>Can</small><strong>355 mL</strong></div><div class="spec"><small>4-Pack</small><strong>$17.99</strong></div></div>
+      <div class="flavor-actions">
+        <button class="btn" data-add="${f.id}">Add ${f.animal.replace('The ','')} 4-Pack <span class="price-pill">$17.99</span></button>
+        <div class="flavor-nav">
+          <button class="round-btn" id="fPrev" aria-label="Previous flavor"><svg width="20" height="20"><use href="#i-left"/></svg></button>
+          <button class="round-btn" id="fNext" aria-label="Next flavor"><svg width="20" height="20"><use href="#i-right"/></svg></button>
+        </div>
+      </div>`;
+    if (!instant){ info.classList.remove('swap'); void info.offsetWidth; info.classList.add('swap'); }
+    $('#fPrev').onclick = () => setFlavor(FLAVORS[(fIndex + 3) % 4].id);
+    $('#fNext').onclick = () => setFlavor(FLAVORS[(fIndex + 1) % 4].id);
+  }
+  $('#flavorPicker').addEventListener('click', e => { const b = e.target.closest('.fpick'); if (b) setFlavor(b.dataset.f); });
+  document.addEventListener('keydown', e => {
+    if (current !== 'flavors' || document.querySelector('.modal.open, .drawer.open, .lightbox.open')) return;
+    if (e.target.closest('input, .tabs')) return;
+    if (e.key === 'ArrowRight') setFlavor(FLAVORS[(fIndex + 1) % 4].id);
+    if (e.key === 'ArrowLeft') setFlavor(FLAVORS[(fIndex + 3) % 4].id);
+  });
+  setFlavor('dragon', true);
+
+  /* ---------------- GALLERY ---------------- */
+  const PHOTOS = [
+    {src:'/drinkluckyglow/images/night-market-celebration.jpg', title:'Night Market Celebration', tag:'All four flavors', alt:'Friends celebrating at a night market under lanterns, holding all four Lucky Glow flavors'},
+    {src:'/drinkluckyglow/images/karaoke-night.jpg', title:'Karaoke Night in NYC', tag:'Encore, please', alt:'Friends singing karaoke in a neon-lit room with Lucky Glow cans'},
+    {src:'/drinkluckyglow/images/friends-city-lights.jpg', title:'Friends Under City Lights', tag:'Out on the town', alt:'Friends walking down a city street at night holding Lucky Glow cans'},
+    {src:'/drinkluckyglow/images/cozy-holiday-glow.jpg', title:'Cozy Holiday Glow', tag:'Nights in count too', alt:'A man relaxing in a leather armchair by a Christmas tree holding a Lucky Glow can'},
+    {src:'/drinkluckyglow/images/collection.jpg', title:'The Night Market Collection', tag:'Meet the four', alt:'All four Lucky Glow cans on a table at a night market'},
+    {src:'/drinkluckyglow/images/four-pack.jpg', title:'The Variety 4-Pack', tag:'$17.99', alt:'Lucky Glow four-pack carrier'}
+  ];
+  $('#gallery').innerHTML = PHOTOS.map((p,i) => `
+    <figure class="g-item" tabindex="0" role="button" data-i="${i}" aria-label="View ${p.title}">
+      <img src="${p.src}" alt="${p.alt}" loading="lazy">
+      <figcaption><span>${p.tag}</span><b>${p.title}</b></figcaption>
+    </figure>`).join('');
+  const lb = $('#lightbox');
+  function openLB(i){ const p = PHOTOS[i]; $('#lbImg').src = p.src; $('#lbImg').alt = p.alt; $('#lbCap').textContent = p.title; lb.classList.add('open'); $('#lbClose').focus(); }
+  $('#gallery').addEventListener('click', e => { const g = e.target.closest('.g-item'); if (g) openLB(+g.dataset.i); });
+  $('#gallery').addEventListener('keydown', e => { const g = e.target.closest('.g-item'); if (g && (e.key === 'Enter' || e.key === ' ')){ e.preventDefault(); openLB(+g.dataset.i); } });
+  $('#lbClose').onclick = () => lb.classList.remove('open');
+  lb.addEventListener('click', e => { if (e.target === lb) lb.classList.remove('open'); });
+
+  /* ---------------- SHOP ---------------- */
+  let pack = 'variety', qty = 1;
+  const SHOP_IMGS = ['/drinkluckyglow/images/four-pack.jpg','/drinkluckyglow/images/collection.jpg', ...FLAVORS.map(f => f.img)];
+  $('#shopThumbs').innerHTML = SHOP_IMGS.map((s,i) => `<button class="thumb" data-src="${s}" aria-label="Show image ${i+1}" ${i===0?'aria-current="true"':''}><img src="${s}" alt="" loading="lazy"></button>`).join('');
+  function setMain(src){
+    const m = $('#shopMain'); m.style.opacity = 0;
+    setTimeout(() => { m.src = src; m.style.opacity = 1; }, 160);
+    $$('.thumb').forEach(t => t.setAttribute('aria-current', t.dataset.src === src));
+  }
+  $('#shopThumbs').addEventListener('click', e => { const t = e.target.closest('.thumb'); if (t) setMain(t.dataset.src); });
+  $('#options').innerHTML = Object.entries(PACKS).map(([id,p]) =>
+    `<button class="opt" role="radio" data-pack="${id}" style="--oc:${p.color}" aria-checked="${id==='variety'}"><span class="dot"></span>${id==='variety' ? 'Variety<br><small style="opacity:.7">One of each</small>' : FLAVORS.find(f=>f.id===id).name}</button>`).join('');
+  function setPack(id){
+    pack = id; const p = PACKS[id];
+    $$('.opt').forEach(o => o.setAttribute('aria-checked', o.dataset.pack === id));
+    $('#shopTitle').textContent = p.title; $('#shopSub').textContent = p.sub; $('#insideBody').innerHTML = p.inside;
+    $('#optName').textContent = id === 'variety' ? 'Variety' : FLAVORS.find(f=>f.id===id).name;
+    setMain(p.img);
+  }
+  $('#options').addEventListener('click', e => { const o = e.target.closest('.opt'); if (o) setPack(o.dataset.pack); });
+  function setQty(n){ qty = Math.max(1, Math.min(24, n)); $('#qVal').textContent = qty; $('#addPrice').textContent = money(qty*PRICE); }
+  $('#qMinus').onclick = () => setQty(qty - 1);
+  $('#qPlus').onclick = () => setQty(qty + 1);
+  $('#addBtn').onclick = () => { addToCart(pack, qty); setQty(1); };
+  setPack('variety');
+
+  /* ---------------- CART ---------------- */
+  let cart = store.get('lg-cart', []).filter(l => PACKS[l.id] && l.qty > 0);
+  const drawer = $('#drawer'), scrim = $('#scrim');
+  function save(){ store.set('lg-cart', cart); }
+  function count(){ return cart.reduce((a,l) => a + l.qty, 0); }
+  function subtotal(){ return Math.round(count()*PRICE*100)/100; }
+  function addToCart(id, n){
+    const line = cart.find(l => l.id === id);
+    if (line) line.qty = Math.min(99, line.qty + n); else cart.push({id, qty:n});
+    save(); render();
+    const b = $('#cartBtn'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
+    toast(id, n);
+  }
+  function render(){
+    const c = count(); const cc = $('#cartCount'); cc.textContent = c; cc.dataset.zero = c === 0;
+    $('#cartBtn').setAttribute('aria-label', `Open cart, ${c} item${c===1?'':'s'}`);
+    const body = $('#cartBody');
+    if (!cart.length){
+      body.innerHTML = `<div class="empty">
+        <svg viewBox="0 0 80 150" style="width:70px; filter:drop-shadow(0 0 20px rgba(255,110,70,.5))"><use href="#lantern-red"/></svg>
+        <p style="font-family:var(--f-head); font-size:1.3rem; color:var(--cream); margin:0 0 6px">Your cart is empty</p>
+        <p style="margin:0 0 22px">The night is young. Grab a 4-pack.</p>
+        <button class="btn" data-add="variety">Add Variety 4-Pack <span class="price-pill">$17.99</span></button></div>`;
+      $('#cartFoot').style.display = 'none';
+    } else {
+      body.innerHTML = cart.map(l => { const p = PACKS[l.id]; return `
+        <div class="line">
+          <img src="${p.img}" alt="">
+          <div><h4>${p.short}</h4><div class="l-sub">4 × 355 mL · ${money(PRICE)} each</div>
+            <div class="qty"><button data-dec="${l.id}" aria-label="Decrease ${p.short}">−</button><output>${l.qty}</output><button data-inc="${l.id}" aria-label="Increase ${p.short}">+</button></div></div>
+          <div class="l-right"><span class="l-price">${money(l.qty*PRICE)}</span><button class="link-btn" data-rm="${l.id}">Remove</button></div>
+        </div>`; }).join('');
+      $('#cartFoot').style.display = '';
+      $('#subTotal').textContent = money(subtotal());
+      $('#grandTotal').textContent = money(subtotal());
+    }
+  }
+  $('#cartBody').addEventListener('click', e => {
+    const t = e.target.closest('button'); if (!t) return;
+    const id = t.dataset.inc || t.dataset.dec || t.dataset.rm; if (!id || t.dataset.add) return;
+    const line = cart.find(l => l.id === id); if (!line) return;
+    if (t.dataset.inc) line.qty = Math.min(99, line.qty + 1);
+    if (t.dataset.dec) line.qty -= 1;
+    if (t.dataset.rm || line.qty <= 0) cart = cart.filter(l => l.id !== id);
+    save(); render();
+  });
+  let lastFocus = null;
+  function openCart(){ lastFocus = document.activeElement; drawer.classList.add('open'); scrim.classList.add('open'); drawer.setAttribute('aria-hidden','false'); hideToast(); setTimeout(() => $('#cartClose').focus(), 60); }
+  function closeCart(){ drawer.classList.remove('open'); scrim.classList.remove('open'); drawer.setAttribute('aria-hidden','true'); lastFocus && lastFocus.focus && lastFocus.focus(); }
+  $('#cartBtn').onclick = openCart; $('#cartClose').onclick = closeCart; scrim.onclick = closeCart;
+
+  const co = $('#checkoutModal');
+  $('#checkoutBtn').onclick = () => {
+    $('#receipt').innerHTML = cart.map(l => `<div><span>${l.qty} × ${PACKS[l.id].short}</span><span>${money(l.qty*PRICE)}</span></div>`).join('')
+      + `<div class="t"><span>Total (simulated)</span><span>${money(subtotal())}</span></div>`;
+    closeCart(); co.classList.add('open'); setTimeout(() => $('#coDone').focus(), 60);
+  };
+  $('#coDone').onclick = () => { cart = []; save(); render(); co.classList.remove('open'); showTab('home'); };
+  $('#coBack').onclick = () => { co.classList.remove('open'); openCart(); };
+
+  let toastT;
+  function toast(id, n){
+    const p = PACKS[id];
+    $('#toastImg').src = p.img;
+    $('#toastText').innerHTML = `<b>Added ${n > 1 ? n + ' × ' : ''}${p.short}</b><br>Cart total ${money(subtotal())}`;
+    $('#toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(hideToast, 3200);
+  }
+  function hideToast(){ $('#toast').classList.remove('show'); }
+  $('#toastView').onclick = openCart;
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    if (lb.classList.contains('open')) lb.classList.remove('open');
+    else if (co.classList.contains('open')) co.classList.remove('open');
+    else if (drawer.classList.contains('open')) closeCart();
+  });
+
+  /* ---------------- SIGNUP (demo) ---------------- */
+  $('#signup').addEventListener('submit', e => {
+    e.preventDefault(); e.target.reset();
+    $('#toastImg').src = '/drinkluckyglow/images/collection.jpg';
+    $('#toastText').innerHTML = '<b>You’re on the Glow List!</b><br>(Demo only, nothing was sent.)';
+    $('#toast').classList.add('show'); clearTimeout(toastT); toastT = setTimeout(hideToast, 3200);
+  });
+
+  /* ---------------- INIT ---------------- */
+  render();
+  showTab(location.hash.slice(1) || 'home', {scroll:false, push:false});
+})();
+</script>
+</body>
+</html>
